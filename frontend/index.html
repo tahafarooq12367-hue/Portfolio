@@ -1,0 +1,370 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Taha Farooq</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navbar: 'var(--navbar)',
+                        'navbar-line': 'var(--navbar-line)',
+                        foreground: 'var(--foreground)',
+                        layer: 'var(--layer)',
+                        'layer-line': 'var(--layer-line)',
+                        'layer-foreground': 'var(--layer-foreground)',
+                        'primary-active': 'var(--primary-active)',
+                        'navbar-nav-foreground': 'var(--navbar-nav-foreground)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0f0f0f] text-white overflow-x-hidden relative">
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="pre-scene">
+            <div class="pre-cube">
+                <div class="pre-face pre-front"></div>
+                <div class="pre-face pre-back"></div>
+                <div class="pre-face pre-left"></div>
+                <div class="pre-face pre-right"></div>
+                <div class="pre-face pre-top"></div>
+                <div class="pre-face pre-bottom"></div>
+            </div>
+        </div>
+        <p class="pre-text">Loading<span class="pre-dots"></span></p>
+    </div>
+
+    <!-- GLOBAL BACKGROUND BLOBS -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute top-[-15%] left-[-15%] w-[700px] h-[700px] bg-primary-active/30 rounded-full blur-[120px] animate-pulse" style="animation-duration:4s;"></div>
+        <div class="absolute bottom-[5%] right-[-10%] w-[800px] h-[800px] bg-primary-purple/30 rounded-full blur-[140px] animate-pulse" style="animation-duration:6s;"></div>
+        <div class="absolute top-[35%] left-[15%] w-[600px] h-[600px] bg-blue-500/20 rounded-full blur-[100px] animate-pulse" style="animation-duration:8s;"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 flex flex-wrap sm:justify-start sm:flex-nowrap w-full py-3 bg-navbar border-b border-navbar-line">
+        <nav class="max-w-[85rem] w-full mx-auto px-4 flex flex-wrap basis-full items-center justify-between">
+            <a class="sm:order-1 flex-none text-xl font-semibold focus:outline-none" href="#">
+                <span class="text-white">M.Taha</span><span class="text-primary-active">Farooq</span>
+            </a>
+            <div class="sm:order-3 flex items-center gap-x-2">
+                <button type="button" class="sm:hidden hs-collapse-toggle relative size-9 flex justify-center items-center gap-x-2 rounded-lg bg-layer border border-layer-line text-layer-foreground" id="hs-navbar-alignment-collapse" aria-expanded="false" aria-controls="hs-navbar-alignment" aria-label="Toggle navigation" data-hs-collapse="#hs-navbar-alignment">
+                    <svg class="hs-collapse-open:hidden shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+                    <svg class="hs-collapse-open:block hidden shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    <span class="sr-only">Toggle</span>
+                </button>
+                <button type="button" class="py-1.5 px-4 inline-flex items-center gap-x-2 text-base font-medium bg-[#0f0f0f] border border-primary-active text-primary-active hover:bg-primary-active hover:text-white transition-all duration-300 rounded-none" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+            </div>
+            <div id="hs-navbar-alignment" class="hs-collapse hidden overflow-hidden transition-all duration-300 basis-full grow sm:grow-0 sm:basis-auto sm:block sm:order-2" aria-labelledby="hs-navbar-alignment-collapse" role="region">
+                <div class="flex flex-col gap-8 mt-5 sm:flex-row sm:items-center sm:mt-0 sm:ps-5">
+                    <a class="text-lg font-medium text-primary-active focus:outline-none" href="#" aria-current="page">Home</a>
+                    <a class="text-lg text-navbar-nav-foreground hover:text-primary-active focus:outline-none" href="#about">About</a>
+                    <a class="text-lg text-navbar-nav-foreground hover:text-primary-active focus:outline-none" href="#projects">Projects</a>
+                    <a class="text-lg text-navbar-nav-foreground hover:text-primary-active focus:outline-none" href="#skills">Skills</a>
+                    <a class="text-lg text-navbar-nav-foreground hover:text-primary-active focus:outline-none" href="#services">Services</a>
+                                   </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main class="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-20 min-h-[calc(100vh-80px)] flex items-center">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 animate-fade-up">
+                <div class="space-y-4">
+                    <h1 class="text-4xl lg:text-6xl font-extrabold leading-tight">
+                        <span class="hero-gradient-text">Complete Digital Solutions</span><br>
+                        for <span id="typing-text" class="text-primary-active"></span><span class="typing-cursor text-primary-active">|</span>
+                    </h1>
+                    <p class="text-lg text-gray-400 max-w-lg">Fast, responsive, and scalable digital products for your business.</p>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <button type="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="contact-btn py-3 px-8 inline-flex items-center justify-center gap-x-2 text-base font-semibold bg-primary-active border border-primary-active text-white relative overflow-hidden transition-all duration-300 rounded-none group hover:bg-primary-hover">
+                        <span class="btn-text transition-all duration-500 group-hover:-translate-y-full group-hover:opacity-0">Get In Touch</span>
+                        <div class="btn-icon absolute inset-0 flex items-center justify-center translate-y-full opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                            <svg class="shrink-0 size-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-5c1.62-2.2 5-3 5-3"/><path d="M12 15v5s3.03-.55 5-2c2.2-1.62 3-5 3-5"/></svg>
+                        </div>
+                        <svg class="shrink-0 size-4 btn-arrow transition-all duration-300 group-hover:opacity-0 group-hover:translate-x-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="relative animate-fade-up animation-delay-200">
+                <div class="relative z-10 flex justify-center lg:justify-end">
+                    <div class="relative w-80 h-[28rem] lg:w-96 lg:h-[32rem]">
+                        <div class="hero-shape hero-shape-1"></div>
+                        <div class="hero-shape hero-shape-2"></div>
+                        <div class="hero-shape hero-shape-3"></div>
+                        <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 rounded-2xl shadow-2xl relative z-20" src="assets/por1-removebg-preview.png" alt="Profile Image">
+                    </div>
+                </div>
+                <div class="absolute -top-10 -left-10 lg:-left-35 text-primary-purple opacity-40 z-0 animate-pulse">
+                    <svg width="60" height="30" viewBox="0 0 60 30" fill="none"><path d="M0 15C5 15 7.5 5 12.5 5C17.5 5 20 25 25 25C30 25 32.5 5 37.5 5C42.5 5 45 25 50 25C55 25 57.5 15 60 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                </div>
+                <div class="absolute -top-12 -right-12 text-white opacity-20 z-0">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg>
+                </div>
+                <div class="absolute -bottom-8 -left-5 lg:-left-22 text-white opacity-20 z-0 rotate-12">
+                    <svg width="35" height="35" viewBox="0 0 35 35" fill="none"><path d="M30 17.5L5 32V3L30 17.5Z" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <div class="absolute -bottom-10 -right-10 text-primary-active opacity-60 z-0">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 0V30M0 15H30" stroke="currentColor" stroke-width="4"/></svg>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="w-full py-20 lg:py-32 relative overflow-hidden about-container">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12 animate-fade-up">
+            <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-4">About <span class="text-gradient-blue italic">Me</span></h2>
+            <p class="text-gray-400 text-lg">A quick look at who I am and what I do</p>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="about-card px-8 lg:px-14 py-8 lg:py-10 animate-fade-up animation-delay-200 shadow-2xl shadow-primary-active/5">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="about-image-wrapper shadow-2xl w-full max-w-[300px] lg:max-w-none">
+                            <img src="assets/por3-removebg-preview.png" alt="Profile Image" class="grayscale hover:grayscale-0 transition-all duration-500">
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-8">
+                        <p class="text-gray-300 text-lg leading-relaxed">
+                            I am a <span class="text-white font-bold">full-stack web and mobile app developer</span> specializing in <span class="text-primary-active font-bold">AI/ML</span> and <span class="text-white font-bold">UI/UX design</span>, focused on building functional, visually appealing, and high-performance digital products.
+                            <br><br>
+                            I help businesses and individuals create custom solutions that improve user experience and online presence. With a strong focus on <span class="text-white font-bold">clean code</span>, <span class="text-white font-bold">responsive design</span>, and <span class="text-primary-active font-bold">intelligent algorithms</span>, I deliver reliable and scalable applications tailored to unique client needs.
+                        </p>
+                        <div class="grid grid-cols-3 gap-4 pt-4">
+                            <div class="stats-card"><h4 class="text-2xl lg:text-3xl font-extrabold text-primary-active mb-1">10+</h4><p class="text-[10px] lg:text-xs uppercase tracking-[0.2em] text-gray-400 font-bold">Projects</p></div>
+                            <div class="stats-card"><h4 class="text-2xl lg:text-3xl font-extrabold text-primary-active mb-1">3</h4><p class="text-[10px] lg:text-xs uppercase tracking-[0.2em] text-gray-400 font-bold">Areas</p></div>
+                            <div class="stats-card"><h4 class="text-2xl lg:text-3xl font-extrabold text-primary-active mb-1">10+</h4><p class="text-[10px] lg:text-xs uppercase tracking-[0.2em] text-gray-400 font-bold">Tech</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="w-full py-20 lg:py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16 animate-fade-up">
+            <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-4">My <span class="text-primary-active italic">Skills</span></h2>
+            <p class="text-gray-400 text-lg">Hover to discover more about each expertise</p>
+        </div>
+        <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div class="skill-card-container"><div class="skill-card-inner"><div class="skill-card-front"><div class="p-3 bg-blue-500/10 rounded-2xl mb-6"><svg class="size-8 text-blue-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3 class="text-xl font-bold text-white mb-6">Web</h3><div class="flex flex-wrap justify-center gap-2"><span class="skill-tag">WordPress</span><span class="skill-tag">React</span><span class="skill-tag">Flask</span><span class="skill-tag">Vite</span><span class="skill-tag">Tailwind</span></div></div><div class="skill-card-back"><div class="p-2 bg-blue-500/10 rounded-xl mb-4"><svg class="size-6 text-blue-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3 class="text-lg font-bold text-blue-400 mb-2 italic">Web Dev</h3><p class="text-gray-300 text-sm leading-relaxed px-4">Crafting modern, responsive, and performance-optimized web applications with the latest frameworks.</p></div></div></div>
+                <div class="skill-card-container"><div class="skill-card-inner"><div class="skill-card-front"><div class="p-3 bg-purple-500/10 rounded-2xl mb-6"><svg class="size-8 text-purple-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div><h3 class="text-xl font-bold text-white mb-6">App</h3><div class="flex flex-wrap justify-center gap-2"><span class="skill-tag">Flutter</span><span class="skill-tag">Dart</span><span class="skill-tag">Material 3</span><span class="skill-tag">Mobile UI</span></div></div><div class="skill-card-back"><div class="p-2 bg-purple-500/10 rounded-xl mb-4"><svg class="size-6 text-purple-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div><h3 class="text-lg font-bold text-purple-400 mb-2 italic">App Dev</h3><p class="text-gray-300 text-sm leading-relaxed px-4">Engineering high-quality mobile experiences using Flutter for cross-platform excellence.</p></div></div></div>
+                <div class="skill-card-container"><div class="skill-card-inner"><div class="skill-card-front"><div class="p-3 bg-primary-active/10 rounded-2xl mb-6"><svg class="size-8 text-primary-active" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><h3 class="text-xl font-bold text-white mb-6">AI / ML</h3><div class="flex flex-wrap justify-center gap-2"><span class="skill-tag">NLTK</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">Regression</span><span class="skill-tag">NLP</span></div></div><div class="skill-card-back"><div class="p-2 bg-primary-active/10 rounded-xl mb-4"><svg class="size-6 text-primary-active" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><h3 class="text-lg font-bold text-primary-active mb-2 italic">Intelligence</h3><p class="text-gray-300 text-sm leading-relaxed px-4">Building intelligent systems with machine learning and natural language processing.</p></div></div></div>
+                <div class="skill-card-container"><div class="skill-card-inner"><div class="skill-card-front"><div class="p-3 bg-green-500/10 rounded-2xl mb-6"><svg class="size-8 text-green-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3 class="text-xl font-bold text-white mb-6">Languages</h3><div class="flex flex-wrap justify-center gap-2"><span class="skill-tag">C++</span><span class="skill-tag">Python</span><span class="skill-tag">JS / TS</span><span class="skill-tag">SQL</span><span class="skill-tag">HTML/CSS</span></div></div><div class="skill-card-back"><div class="p-2 bg-green-500/10 rounded-xl mb-4"><svg class="size-6 text-green-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3 class="text-lg font-bold text-green-400 mb-2 italic">Coding</h3><p class="text-gray-300 text-sm leading-relaxed px-4">Writing clean, efficient, and scalable code across multiple programming paradigms.</p></div></div></div>
+                <div class="skill-card-container"><div class="skill-card-inner"><div class="skill-card-front"><div class="p-3 bg-orange-500/10 rounded-2xl mb-6"><svg class="size-8 text-orange-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3 class="text-xl font-bold text-white mb-6">Tools</h3><div class="flex flex-wrap justify-center gap-2"><span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">SQLite</span><span class="skill-tag">REST APIs</span></div></div><div class="skill-card-back"><div class="p-2 bg-orange-500/10 rounded-xl mb-4"><svg class="size-6 text-orange-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3 class="text-lg font-bold text-orange-400 mb-2 italic">DevOps</h3><p class="text-gray-300 text-sm leading-relaxed px-4">Leveraging powerful development and database tools for efficient project management.</p></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="w-full py-20 lg:py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16 animate-fade-up">
+            <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-8">My <span class="hero-gradient-text italic">Projects</span></h2>
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web Dev</button>
+                <button class="filter-btn" data-filter="app">App Dev</button>
+                <button class="filter-btn" data-filter="ai">AI / ML</button>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div class="project-card-wrapper animate-fade-up" data-category="web">
+                    <div class="project-card">
+                        <div class="project-img-container"><img src="assets/project/gezar.png" alt="Genzar website" class="project-img"><div class="project-overlay"></div></div>
+                        <div class="project-info">
+                            <h3 class="text-xl font-bold text-white mb-2">Genzar Website</h3>
+                            <p class="text-gray-400 text-sm mb-4">Full stack website for architecture firm</p>
+                            <div class="flex flex-wrap gap-2 mb-6"><span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">Express</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Tailwind</span></div>
+                            <div class="flex items-center justify-between mt-auto"><div class="flex gap-3">
+                                <a href="https://github.com/tahafarooq12367-hue/Genzar-website" target="_blank" class="project-icon-btn" title="View Code"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+                                <a href="#" class="project-icon-btn" title="Live Demo"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+                            </div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card-wrapper animate-fade-up" data-category="web">
+                    <div class="project-card">
+                        <div class="project-img-container"><img src="assets/project/barber.png" alt="Barber Shop website" class="project-img"><div class="project-overlay"></div></div>
+                        <div class="project-info">
+                            <h3 class="text-xl font-bold text-white mb-2">Barber Shop Website</h3>
+                            <p class="text-gray-400 text-sm mb-4">Premium editorial-style website for barbers</p>
+                            <div class="flex flex-wrap gap-2 mb-6"><span class="tech-tag">Next.js</span><span class="tech-tag">Supabase</span><span class="tech-tag">Tailwind</span><span class="tech-tag">Vanilla CSS</span></div>
+                            <div class="flex items-center justify-between mt-auto"><div class="flex gap-3">
+                                <a href="https://github.com/tahafarooq12367-hue/Barber-shop" target="_blank" class="project-icon-btn" title="View Code"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+                                <a href="#" class="project-icon-btn" title="Live Demo"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+                            </div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card-wrapper animate-fade-up" data-category="ai">
+                    <div class="project-card">
+                        <div class="project-img-container"><img src="assets/project/asl.avif" alt="Sign Language Recognition" class="project-img"><div class="project-overlay"></div></div>
+                        <div class="project-info">
+                            <h3 class="text-xl font-bold text-white mb-2">ASL Recognition</h3>
+                            <p class="text-gray-400 text-sm mb-4">AI system for American Sign Language detection</p>
+                            <div class="flex flex-wrap gap-2 mb-6"><span class="tech-tag">Python</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">OpenCV</span><span class="tech-tag">Kaggle</span></div>
+                            <div class="flex items-center justify-between mt-auto"><div class="flex gap-3">
+                                <a href="https://github.com/tahafarooq12367-hue/ASL-recognition" target="_blank" class="project-icon-btn" title="View Code"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+                                <a href="#" class="project-icon-btn" title="Live Demo"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+                            </div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card-wrapper animate-fade-up" data-category="web ai">
+                    <div class="project-card">
+                        <div class="project-img-container"><img src="assets/project/brain.png" alt="Brain Tumor Detector" class="project-img"><div class="project-overlay"></div></div>
+                        <div class="project-info">
+                            <h3 class="text-xl font-bold text-white mb-2">Brain Tumor Detector</h3>
+                            <p class="text-gray-400 text-sm mb-4">AI-powered medical imaging web analysis</p>
+                            <div class="flex flex-wrap gap-2 mb-6"><span class="tech-tag">Python</span><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">Flask</span><span class="tech-tag">CNN</span></div>
+                            <div class="flex items-center justify-between mt-auto"><div class="flex gap-3">
+                                <a href="https://github.com/tahafarooq12367-hue/BRAIN-TUMOR-DETECTOR-WEB" target="_blank" class="project-icon-btn" title="View Code"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+                                <a href="#" class="project-icon-btn" title="Live Demo"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+                            </div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card-wrapper animate-fade-up" data-category="app ai">
+                    <div class="project-card">
+                        <div class="project-img-container"><img src="assets/project/lupic1.png" alt="LULC AI Classifier" class="project-img"><div class="project-overlay"></div></div>
+                        <div class="project-info">
+                            <h3 class="text-xl font-bold text-white mb-2">LULC AI Classifier</h3>
+                            <p class="text-gray-400 text-sm mb-4">Flutter app for satellite land cover classification using hybrid AI</p>
+                            <div class="flex flex-wrap gap-2 mb-6"><span class="tech-tag">Flutter</span><span class="tech-tag">Flask</span><span class="tech-tag">TensorFlow</span><span class="tech-tag">EuroSAT</span><span class="tech-tag">CNN</span></div>
+                            <div class="flex items-center justify-between mt-auto"><div class="flex gap-3">
+                                <a href="https://github.com/tahafarooq12367-hue/LULC-APP" target="_blank" class="project-icon-btn" title="View Code"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+                                <a href="#" class="project-icon-btn" title="Live Demo"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+                            </div></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="w-full py-20 lg:py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16 animate-fade-up">
+            <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-4">My <span class="hero-gradient-text italic">Services</span></h2>
+            <p class="text-gray-400 text-lg">Hover a card to see what I bring to the table</p>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="services-grid">
+                <div class="svc-card" style="--svc-color:#60a5fa;--svc-glow:rgba(96,165,250,0.25);"><div class="svc-card-top"><div class="svc-icon-wrap"><svg class="svc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="svc-number">01</div></div><h3 class="svc-title">Web Development</h3><p class="svc-tagline">Full-stack, fast &amp; responsive</p><div class="svc-desc"><ul><li>Custom full-stack web apps (React, Next.js, Flask)</li><li>Pixel-perfect responsive UI with Tailwind CSS</li><li>REST API design &amp; database integration</li><li>Performance optimization &amp; SEO-ready builds</li><li>Deployment on Vercel, Netlify or VPS</li></ul></div><div class="svc-line"></div></div>
+                <div class="svc-card" style="--svc-color:#a78bfa;--svc-glow:rgba(167,139,250,0.25);"><div class="svc-card-top"><div class="svc-icon-wrap"><svg class="svc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div><div class="svc-number">02</div></div><h3 class="svc-title">App Development</h3><p class="svc-tagline">Cross-platform mobile apps</p><div class="svc-desc"><ul><li>Flutter apps for Android &amp; iOS from one codebase</li><li>Material 3 design with smooth animations</li><li>Backend integration via REST APIs &amp; Firebase</li><li>State management with Provider / Riverpod</li><li>App Store &amp; Play Store deployment ready</li></ul></div><div class="svc-line"></div></div>
+                <div class="svc-card" style="--svc-color:#6c63ff;--svc-glow:rgba(108,99,255,0.25);"><div class="svc-card-top"><div class="svc-icon-wrap"><svg class="svc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><div class="svc-number">03</div></div><h3 class="svc-title">AI / ML Solutions</h3><p class="svc-tagline">Intelligent systems that learn</p><div class="svc-desc"><ul><li>Custom ML models (classification, regression, NLP)</li><li>Computer vision with CNN &amp; Vision Transformers</li><li>Model training, evaluation &amp; deployment via Flask</li><li>Data preprocessing &amp; feature engineering</li><li>AI integration into web &amp; mobile products</li></ul></div><div class="svc-line"></div></div>
+                <div class="svc-card" style="--svc-color:#34d399;--svc-glow:rgba(52,211,153,0.25);"><div class="svc-card-top"><div class="svc-icon-wrap"><svg class="svc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M2 12h4m12 0h4M12 2v4m0 12v4"/><circle cx="12" cy="12" r="3"/></svg></div><div class="svc-number">04</div></div><h3 class="svc-title">WordPress</h3><p class="svc-tagline">Powerful sites, zero hassle</p><div class="svc-desc"><ul><li>Custom theme development from scratch</li><li>WooCommerce store setup &amp; configuration</li><li>Plugin customization &amp; development</li><li>Speed optimization &amp; security hardening</li><li>Ongoing maintenance &amp; content updates</li></ul></div><div class="svc-line"></div></div>
+                <div class="svc-card" style="--svc-color:#f472b6;--svc-glow:rgba(244,114,182,0.25);"><div class="svc-card-top"><div class="svc-icon-wrap"><svg class="svc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><div class="svc-number">05</div></div><h3 class="svc-title">UI / UX Design</h3><p class="svc-tagline">Design that converts &amp; delights</p><div class="svc-desc"><ul><li>Wireframing &amp; interactive prototyping in Figma</li><li>Design systems &amp; component libraries</li><li>User flow mapping &amp; accessibility audits</li><li>Dark-mode first, modern aesthetic interfaces</li><li>Handoff-ready assets for developers</li></ul></div><div class="svc-line"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="w-full py-20 lg:py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16 animate-fade-up">
+            <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-4">Client <span class="hero-gradient-text italic">Testimonials</span></h2>
+            <p class="text-gray-400 text-lg">What people say about working with me</p>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="testi-grid">
+                <div class="testi-card animate-fade-up" style="animation-delay:0.05s">
+                    <div class="testi-quote-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M9.33 20C7.49 20 6 18.43 6 16.5V14c0-3.86 2.9-7.07 6.67-7.47L13 8l.5 2.4C11.5 10.87 10 12.56 10 14.5V15h2.67C13.4 15 14 15.67 14 16.5v3c0 .83-.6 1.5-1.33 1.5H9.33zm12 0c-1.84 0-3.33-1.57-3.33-3.5V14c0-3.86 2.9-7.07 6.67-7.47L25 8l.5 2.4C23.5 10.87 22 12.56 22 14.5V15h2.67c.73 0 1.33.67 1.33 1.5v3c0 .83-.6 1.5-1.33 1.5H21.33z" fill="var(--primary-active)" opacity="0.4"/></svg></div>
+                    <p class="testi-text">"Taha delivered our company website beyond expectations. The design was sleek, modern, and the performance was outstanding. Communication was smooth throughout the entire project."</p>
+                    <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    <div class="testi-author"><div class="testi-avatar-wrap"><img src="assets/abd1.jpg" alt="Malik Abdullah" class="testi-avatar"><div class="testi-avatar-ring"></div></div><div class="testi-author-info"><h4 class="testi-name">Malik Abdullah</h4><p class="testi-role">Business Owner</p></div></div>
+                </div>
+                <div class="testi-card animate-fade-up" style="animation-delay:0.2s">
+                    <div class="testi-quote-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M9.33 20C7.49 20 6 18.43 6 16.5V14c0-3.86 2.9-7.07 6.67-7.47L13 8l.5 2.4C11.5 10.87 10 12.56 10 14.5V15h2.67C13.4 15 14 15.67 14 16.5v3c0 .83-.6 1.5-1.33 1.5H9.33zm12 0c-1.84 0-3.33-1.57-3.33-3.5V14c0-3.86 2.9-7.07 6.67-7.47L25 8l.5 2.4C23.5 10.87 22 12.56 22 14.5V15h2.67c.73 0 1.33.67 1.33 1.5v3c0 .83-.6 1.5-1.33 1.5H21.33z" fill="var(--primary-active)" opacity="0.4"/></svg></div>
+                    <p class="testi-text">"The Flutter app he built for us was incredibly polished. Clean UI, fast performance, and he integrated the AI backend seamlessly. Highly recommend for any mobile project."</p>
+                    <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    <div class="testi-author"><div class="testi-avatar-wrap"><img src="assets/ah1.jpeg" alt="Ahmed Maliar" class="testi-avatar"><div class="testi-avatar-ring"></div></div><div class="testi-author-info"><h4 class="testi-name">Ahmed Maliar</h4><p class="testi-role">Product Manager</p></div></div>
+                </div>
+                <div class="testi-card animate-fade-up" style="animation-delay:0.35s">
+                    <div class="testi-quote-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M9.33 20C7.49 20 6 18.43 6 16.5V14c0-3.86 2.9-7.07 6.67-7.47L13 8l.5 2.4C11.5 10.87 10 12.56 10 14.5V15h2.67C13.4 15 14 15.67 14 16.5v3c0 .83-.6 1.5-1.33 1.5H9.33zm12 0c-1.84 0-3.33-1.57-3.33-3.5V14c0-3.86 2.9-7.07 6.67-7.47L25 8l.5 2.4C23.5 10.87 22 12.56 22 14.5V15h2.67c.73 0 1.33.67 1.33 1.5v3c0 .83-.6 1.5-1.33 1.5H21.33z" fill="var(--primary-active)" opacity="0.4"/></svg></div>
+                    <p class="testi-text">"Working with Taha on our AI/ML model was a great experience. He understood the requirements quickly, delivered clean code, and the model accuracy exceeded what we expected."</p>
+                    <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    <div class="testi-author"><div class="testi-avatar-wrap"><img src="assets/fr1.jpeg" alt="Farhan Ansari" class="testi-avatar"><div class="testi-avatar-ring"></div></div><div class="testi-author-info"><h4 class="testi-name">Farhan Ansari</h4><p class="testi-role">ML Engineer</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="w-full py-20 lg:py-32 relative overflow-hidden">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 animate-fade-up">
+                <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-4">Get In <span class="hero-gradient-text italic">Touch</span></h2>
+                <p class="text-gray-400 text-lg">Have a project in mind? Let's build something great together.</p>
+            </div>
+            <div class="contact-card animate-fade-up animation-delay-200">
+                <div class="contact-card-border"><svg><rect width="100%" height="100%" rx="28" ry="28"/></svg></div>
+                <div class="contact-socials">
+                    <a href="https://wa.me/923170372663" target="_blank" class="csoc-btn" style="--cs-color:#25d366;" title="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+                    <a href="https://www.linkedin.com/in/m-taha-farooq-87a7273a0/" target="_blank" class="csoc-btn" style="--cs-color:#0a66c2;" title="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="https://github.com/tahafarooq12367-hue" target="_blank" class="csoc-btn" style="--cs-color:#e2e8f0;" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+                </div>
+                <div class="contact-divider"></div>
+                <form class="cf-form" id="contact-form" action="https://formspree.io/f/xlgaovzq" method="POST">
+                    <div class="cf-row">
+                        <div class="cf-field"><label class="cf-label">Your Name</label><input type="text" name="name" class="cf-input" placeholder="John Doe" required /></div>
+                        <div class="cf-field"><label class="cf-label">Your Email</label><input type="email" name="email" class="cf-input" placeholder="john@example.com" required /></div>
+                    </div>
+                    <div class="cf-field"><label class="cf-label">Subject</label><input type="text" name="subject" class="cf-input" placeholder="Project inquiry..." required /></div>
+                    <div class="cf-field"><label class="cf-label">Message</label><textarea class="cf-input cf-textarea" name="message" placeholder="Tell me about your project..." required></textarea></div>
+                    <button type="submit" class="cf-submit" id="cf-submit-btn">
+                        <span id="cf-btn-text">Send Message</span>
+                        <svg id="cf-btn-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    </button>
+                    <p id="cf-success" class="cf-success-msg" style="display:none;">Message sent! I'll get back to you soon.</p>
+                    <p id="cf-error" class="cf-error-msg" style="display:none;">Something went wrong. Please try again.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="w-full py-8 border-t border-white/5 bg-navbar/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-white font-semibold text-lg">Solvex</span>
+                    <span class="text-primary-active font-semibold text-lg">Solution</span>
+                </div>
+                <div class="text-gray-400 text-sm">&copy; 2024 Taha Farooq. All rights reserved.</div>
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/923170372663" target="_blank" class="footer-social-link" title="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+                    <a href="https://github.com/tahafarooq12367-hue" target="_blank" class="footer-social-link" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+                    <a href="https://www.linkedin.com/in/m-taha-farooq-87a7273a0/" target="_blank" class="footer-social-link" title="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/preline/dist/preline.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
